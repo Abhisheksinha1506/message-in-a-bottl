@@ -195,3 +195,12 @@ tests/                 application and PostgreSQL integration checks
 ```
 
 Stretch feature included: multi-hop note chains. Public galleries, seasonal pools, and arrival emails have not been added; privacy and the requested correspondence flows remain the focus.
+
+## Additional Scripts (`package.json`)
+
+| Command | Description |
+| :--- | :--- |
+| `npm run format` | Format code, configs, and `README.md` with Prettier |
+| `npm run typecheck` | Run TypeScript type checking (`tsc --noEmit`) |
+| `npm run cron:run` | Execute scheduled cron script (`scripts/run-cron.mjs`) |
+| `npm run db:types` | Regenerate Supabase TypeScript types (`types/database.generated.ts`) |
