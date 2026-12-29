@@ -4,8 +4,29 @@ A quiet, anonymous correspondence app. Write up to 800 characters, release a bot
 
 Built with **Next.js 15 App Router, TypeScript, Tailwind CSS 4, shadcn/ui primitives, Supabase Postgres/Auth/Realtime, and Vercel hosting**. Scheduled delivery uses Supabase Cron on Vercel Hobby, an explicitly approved exception to the original Vercel Cron requirement. No application integration uses another service.
 
-
 ![message-in-a-bottl Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (TypeScript/PLpgSQL)"]
+        UI["package.json, shore-app.tsx"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["ShoreApp, persist, SettingsView"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["HTTP/Fetch, PostgreSQL, React"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Try the interface locally
 
