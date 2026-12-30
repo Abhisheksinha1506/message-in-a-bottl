@@ -4,7 +4,7 @@ A quiet, anonymous correspondence app. Write up to 800 characters, release a bot
 
 Built with **Next.js 15 App Router, TypeScript, Tailwind CSS 4, shadcn/ui primitives, Supabase Postgres/Auth/Realtime, and Vercel hosting**. Scheduled delivery uses Supabase Cron on Vercel Hobby, an explicitly approved exception to the original Vercel Cron requirement. No application integration uses another service.
 
-![message-in-a-bottl Architecture](docs/architecture.svg)
+![message-in-a-bottle Architecture](docs/architecture.svg)
 
 <details>
 <summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
